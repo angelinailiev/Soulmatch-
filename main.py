@@ -30,10 +30,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
+# Static files
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
-
+# HTML templates
 templates = Jinja2Templates(directory="templates")
 
 

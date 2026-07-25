@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulMatch AI</title>
+    <link rel="stylesheet" href="static/css/style.css">
+
+</head>
+<body>
+<header>
+
+    <div class="logo">
+        SoulMatch AI
+    </div>
+    <nav>
+        <a href="#test">
+            Тест
+        </a>
+        <a href="#about">
+            О проекте
+        </a>
+    </nav>
+
+</header>
+<section class="hero">
+    <div class="hero-text">
+        <div class="badge">
+            Анализ отношений с помощью AI
+        </div>
+        <h1>
+            Узнайте,
+            насколько крепкими могут быть
+            <span>
+ваши отношения
+</span>
+        </h1>
+        <p>
+
+            Ответьте на 5 вопросов.
+            Система проанализирует ваши ответы
+            и создаст персональный прогноз
+            совместимости.
+        </p>
+        <a href="#main-test">
+        <button  onclick="scrollToTest()">
+            Начать тест
+        </button>
+        </a>
+    </div>
+    <div class="preview">
+        <div class="result-card">
+
+            <h2>
+                SoulMatch
+            </h2>
+            <p>
+                Ваш помощник
+                в анализе отношений
+            </p>
+        </div>
+    </div>
+</section>
+<section class="test" id="test">
+
+    <h2>
+        Как работает система?
+    </h2>
+    <div class="cards">
+        <div class="card">
+
+            <h3>
+                5 вопросов
+            </h3>
+            <p>
+                Оцените разные стороны
+                отношений от 1 до 100
+            </p>
+        </div>
+        <div class="card">
+            <h3>
+                AI-анализ
+            </h3>
+
+            <p>
+                Алгоритм изучит ваши ответы
+                и найдёт закономерности
+            </p>
+        </div>
+        <div class="card">
+
+            <h3>
+                Рекомендации
+            </h3>
+
+            <p>
+                Вы получите советы
+                для улучшения отношений
+            </p>
+        </div>
+    </div>
+</section>
+<section class="quiz">
+    <div class="quiz-box">
+
+        <h2 id="main-test">
+            Анализ совместимости
+        </h2>
+        <p>
+            Заполните данные о двух людях
+        </p>
+        <h3 class="person-title">
+            Человек 1
+        </h3>
+        <div class="question">
+
+            <label>
+                Возраст
+            </label>
+         <form action="/submit/" method="post">
+            <input
+                    id="age1"
+                    type="number"
+                    placeholder="Например: 20">
+         </form>
+
+        </div>
+        <div class="question">
+
+            <label>
+                Амбиции и стремление к развитию
+            </label>
+        <form action="/submit/" method="post">
+            <input
+                    id="ambition1"
+                    type="number"
+                    min="1"
+                    max="100"
+                    placeholder="1 - 100">
+            </form>
+        </div>
+        <div class="question">
+            <label>
+                Открытость к новому
+            </label>
+        <form action="/submit/" method="post">
+            <input
+                    id="open1"
+                    type="number"
+                    min="1"
+                    max="100"
+                    placeholder="1 - 100">
+        </form>
+        </div>
+
+        <div class="question">
+            <label>
+                Эмоциональность
+            </label>
+        <form action="/submit/" method="post">
+            <input
+                    id="emotion1"
+                    type="number"
+                    min="1"
+                    max="100"
+                    placeholder="1 - 100">
+            </form>
+        </div>
+        <div class="question">
+            <label>
+                Экстравертность
+            </label>
+        <form action="/submit/" method="post">
+            <input
+                    id="extra1"
+                    type="number"
+                    min="1"
+                    max="100"
+                    placeholder="1 - 100">
+            </form>
+        </div>
+
+        <h3 class="person-title">
+            Человек 2
+        </h3>
+        <div class="question">
+            <label>
+                Возраст
+            </label>
+        <form action="/submit/" method="post">
+            <input
+                    id="age2"
+                    type="number"
+                    placeholder="Например: 21">
+        </form>
+
+        </div>
+        <div class="question">
+            <label>
+                Амбиции и стремление к развитию
+            </label>
+        <form action="/submit/" method="post">
+            <input
+                    id="ambition2"
+                    type="number"
+                    min="1"
+                    max="100"
+                    placeholder="1 - 100">
+        </form>
+
+        </div>
+
+
+        <div class="question">
+
+            <label>
+                Открытость к новому
+            </label>
+        <form action="/submit/" method="post">
+            <input
+                    id="open2"
+                    type="number"
+                    min="1"
+                    max="100"
+                    placeholder="1 - 100">
+        </form>
+
+        </div>
+        <div class="question">
+            <label>
+                Эмоциональность
+            </label>
+        <form action="/submit/" method="post">
+            <input
+                    id="emotion2"
+                    type="number"
+                    min="1"
+                    max="100"
+                    placeholder="1 - 100">
+            </form>
+        </div>
+
+        <div class="question">
+            <label>
+                Экстравертность
+            </label>
+        <form action="/submit/" method="post">
+            <input
+                    id="extra2"
+                    type="number"
+                    min="1"
+                    max="100"
+                    placeholder="1 - 100">
+            </form>
+        </div>
+        <form action="/predict" method="post">
+        <button onclick="calculateResult()">
+            Получить анализ
+        </button>
+        </form>
+    </div>
+</section>
+
+<section id="about" class="about">
+
+    <h2>
+        О проекте
+    </h2>
+    <p>
+
+        SoulMatch AI — прототип веб-сервиса,
+        который использует анализ данных и искусственный интеллект
+        для оценки совместимости людей.
+    </p>
+</section>
+
+<footer>
+    Создано командой "Нет" на хакатоне
+</footer>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
